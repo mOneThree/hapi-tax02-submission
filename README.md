@@ -104,7 +104,6 @@ flowchart LR
 | Team lead, AI/ML lead | Marwa | Retrieval, open models, accuracy evaluation |
 | Backend, integration and front-end | Ahmed Mohamed Fahmy Ahmed | APIs, integration, chat UI, staff console, dashboard |
 | Tax specialist | [Name] | Sources, test questions, answer review |
-| Product and UX (optional) | [Name] | User research, demo video, pitch |
 
 All members are Egyptian graduates, and nobody is employed by the Ministry of Finance, the Tax Authority, the Ministry of Communications or their affiliates.
 
