@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://heyhapi.com"><img src="hapi.png" alt="Hapi, the assistant's character" width="160"></a><br>
+  <a href="https://heyhapi.com"><b>heyhapi.com</b></a><br>
+  <sub>Private beta, invite only · temporary demo address<br>نسخة تجريبية خاصة بالدعوة فقط · عنوان مؤقت للعرض</sub>
+</p>
+
 # Hapi (حابي) · TAX-02 submission
 
 **Team Phoenix · Impact Hackathon – AI in Public Finance · Track TAX-02: AI assistant for tax facilitations**
@@ -26,7 +32,7 @@ Download a file by opening it and pressing **Download** (or "View raw").
 - **Temporary name and look.** The name "Hapi", the domain heyhapi.com, the character and the colours are temporary. They only illustrate the proposal and may change.
 - **Proposed estimates.** Savings, targets and impact figures are the team's proposed estimates, not official figures. Dashboard numbers are illustrative.
 - Answers are guidance only, not a binding ruling. Hapi is not a Tax Authority service.
-- The private demo link is shared with the judges separately.
+- **Try it:** [heyhapi.com](https://heyhapi.com) is the private beta. Access is by invitation only, and the private demo link is shared with the judges separately.
 
 ---
 
@@ -58,6 +64,6 @@ Download a file by opening it and pressing **Download** (or "View raw").
 - **الاسم والشكل مؤقتان.** اسم «حابي» والنطاق heyhapi.com والشخصية والألوان مؤقتة، وهي للتوضيح فقط وقد تتغير.
 - **أرقام تقديرية مقترحة.** أرقام التوفير والأهداف والأثر تقديرات مقترحة من الفريق وليست أرقاما رسمية. أرقام لوحات المتابعة توضيحية.
 - الإجابات للإرشاد فقط وليست رأيا ملزما، وحابي ليس خدمة تابعة لمصلحة الضرائب.
-- رابط النسخة التجريبية الخاص يرسل إلى لجنة التحكيم بشكل منفصل.
+- **جربه:** [heyhapi.com](https://heyhapi.com) هو النسخة التجريبية الخاصة. الدخول بالدعوة فقط، ويرسل رابط النسخة التجريبية الخاص إلى لجنة التحكيم بشكل منفصل.
 
 </div>
