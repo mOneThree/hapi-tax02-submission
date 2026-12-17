@@ -101,7 +101,7 @@ flowchart LR
 
 | Role | Member | Owns |
 |---|---|---|
-| Team lead, AI/ML lead | Marwa | Retrieval, open models, accuracy evaluation |
+| Team lead, AI/ML lead | Marwa ElMasry | Retrieval, open models, accuracy evaluation. BSc Computer Science, Executive MBA, AI and ML diploma; 16 years of experience; runs a WhatsApp Cloud API integration in production |
 | Backend, integration and front-end | Ahmed Mohamed Fahmy Ahmed | APIs, integration, chat UI, staff console, dashboard |
 | Tax specialist | [Name] | Sources, test questions, answer review |
 
