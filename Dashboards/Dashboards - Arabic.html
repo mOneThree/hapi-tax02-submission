@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحات حابي التفاعلية (عربي)</title>
+<meta name="claude:search" content="النسخة العربية. Arabic version of the interactive mockup of Tax Authority dashboards for Hapi, an AI assistant for tax facilitations: four MVP views (leadership overview, top questions, answers and handovers, gaps and law updates) and four final-stage policy views (patterns and repeated questions, outliers and correlations, industry, governorate and company age, update tone). Filter by period, channel and language, click tiles, topics, reasons and tickets to drill in. Civic blue look with illustrative data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F6FA,#0B1430);--card:light-dark(#FDFEFF,#111D42);--ink:light-dark(#1B2433,#E8EEF8);--muted:light-dark(#4E5A6C,#A9B7CF);
+--line:light-dark(#DCE3EC,#24345F);--tint:light-dark(#EDF6FE,#16275A);--tint2:light-dark(#CFE6FC,#1E3878);
+--navy:#0A2F95;--blue:light-dark(#1F5FA8,#6FA8E6);--portal:#438FCE;--amber:#F8BB11;--amberInk:#3A2A00;--good:light-dark(#1F7A4D,#6FD6A0);--bad:light-dark(#B3412F,#FF9A88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cairo,Tahoma,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--navy);color:#F2F6FC;border-top:8px solid var(--portal)}
+.hin{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.brand{font-weight:800;font-size:22px;line-height:1.1}
+.brand span{display:block;font-weight:400;font-size:15px;color:#CFE6FC}
+.mock{margin-inline-start:auto;background:var(--amber);color:var(--amberInk);font-weight:800;border-radius:6px;padding:4px 12px;font-size:14px}
+nav{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:0 4px}
+nav a{flex:none;color:#CFE6FC;text-decoration:none;padding:10px 14px;border-bottom:4px solid transparent;font-weight:700;white-space:nowrap}
+nav a[aria-current=page]{color:#fff;border-bottom-color:var(--amber)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+label.f{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--muted);font-size:14px}
+select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;font-size:16px}
+.privacy{font-size:13px;color:var(--muted);margin-inline-start:auto;max-width:380px}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.guide div{background:var(--tint);border-radius:10px;padding:10px 14px}
+.guide b{display:block;color:var(--blue);font-size:13px}
+.guide p{margin:0;font-size:15px}
+h1{font-size:32px;line-height:1.1;margin:18px 0 0;color:light-dark(var(--navy),#fff)}
+h2{font-size:20px;margin:0 0 8px;color:light-dark(var(--navy),#fff)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.g2b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--portal);border-radius:10px;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tile{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:110px;display:flex;flex-direction:column;gap:2px}
+.tile[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.tile .v{font-size:30px;font-weight:800;color:light-dark(var(--navy),#fff);line-height:1.1}
+.tile .l{font-size:14px;color:var(--muted);line-height:1.25}
+.tile .t{font-size:13px;font-weight:700;margin-top:auto}
+.up{color:var(--good)}.down{color:var(--bad)}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.spark{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:2px solid var(--navy);padding-top:24px}
+.spark div{flex:1;background:var(--portal);border-radius:3px 3px 0 0;position:relative}
+.spark div:last-child{background:var(--amber)}
+.spark span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);direction:ltr;font-size:12px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.axis{display:flex;gap:6px;font-size:12px;color:var(--muted)}.axis span{flex:1;text-align:center}
+.def{margin:10px 0 0;font-size:15px}
+.heat{display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:2px;font-size:11px;color:var(--muted)}
+.heat button{border:0;padding:0;aspect-ratio:1;border-radius:2px;min-height:12px}
+.heat button[aria-pressed=true]{outline:2px solid var(--amber);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px;align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:4px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 116px;gap:10px;align-items:center;text-align:start;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;min-height:44px}
+.row:hover{background:var(--tint)}
+.row[aria-pressed=true]{background:var(--tint);border-color:var(--portal)}
+.row .n{font-size:15px;line-height:1.2}
+.bar{height:16px;background:var(--tint2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.row .p{font-weight:800;font-size:15px;white-space:nowrap;text-align:end;unicode-bidi:plaintext}
+.chg{font-size:12px;font-weight:700;margin-inline-start:6px}
+.stack{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:6px 0}
+.stack i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--tint2);color:light-dark(var(--navy),#fff);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:700}
+.q{background:var(--tint);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:15px}
+.q .ar{display:block;font-size:16px}
+.q .en{display:none}
+.act{background:light-dark(#FFF6DA,#3A2E08);border-inline-start:5px solid var(--amber);border-radius:6px;padding:8px 12px;font-size:15px;margin-top:10px}
+.prog{margin:10px 0}
+.prog .top{display:flex;justify-content:space-between;font-size:15px}
+.prog .tr{position:relative;height:14px;background:var(--tint2);border-radius:7px;margin-top:4px}
+.prog .tr i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--blue);border-radius:7px}
+.prog .tr b{position:absolute;top:-4px;width:3px;height:22px;background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;color:var(--muted);font-size:13px;border-bottom:2px solid var(--line);padding:6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:light-dark(#E3F4EA,#123B27);color:var(--good)}
+.warn{background:light-dark(#FFF0B8,#3A2E08);color:light-dark(#6B4E00,#FFD86B)}
+.no{background:light-dark(#F6E3E3,#40171A);color:var(--bad)}
+.btn{border:1px solid var(--blue);background:none;color:var(--blue);border-radius:8px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px}
+.btn.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col{background:var(--tint);border-radius:10px;padding:10px;min-height:140px}
+.col h3{margin:0 0 6px;font-size:15px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.empty{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}
+.nsep{flex:none;align-self:center;margin-inline-start:14px;padding:3px 10px;border-radius:4px;background:var(--amber);color:var(--amberInk);font-size:13px;font-weight:800;white-space:nowrap}
+.final{display:flex;gap:14px;align-items:flex-start;background:light-dark(#FFF6DA,#3A2E08);border:2px dashed var(--amber);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.final .tag{flex:none;background:var(--amber);color:var(--amberInk);font-weight:800;border-radius:6px;padding:2px 10px;font-size:14px}
+.final p{margin:0;font-size:15px}
+.final ul{margin:6px 0 0;padding-inline-start:18px;font-size:14px}
+.ocards{display:flex;flex-direction:column;gap:8px}
+.ocard{text-align:start;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--amber);border-radius:8px;padding:10px 12px;min-height:44px}
+.ocard[aria-pressed=true]{background:var(--tint);border-color:var(--navy);border-inline-start-color:var(--amber)}
+.ocard b{display:block}.ocard span{font-size:14px;color:var(--muted)}
+.band{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid var(--navy);position:relative;padding-top:24px}
+.band .exp{position:absolute;left:0;right:0;background:light-dark(rgba(67,143,206,.15),rgba(67,143,206,.25));border-top:2px dashed var(--portal);border-bottom:2px dashed var(--portal)}
+.band div.b{flex:1;background:var(--portal);border-radius:3px 3px 0 0;position:relative;z-index:1}
+.band div.b.hot{background:var(--amber)}
+.band div.b span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--muted)}
+.mx{display:grid;gap:3px;font-size:13px}
+.mx button{border:0;border-radius:4px;min-height:48px;font-weight:800;font-size:14px;direction:ltr}
+.mx button[aria-pressed=true]{outline:3px solid var(--amber);outline-offset:1px}
+.mx span{display:flex;align-items:center;color:var(--muted);line-height:1.15}
+svg.sc{width:100%;height:auto;display:block;direction:ltr}
+.yr{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:2px solid var(--navy);position:relative}
+.yr button{flex:1;border:0;padding:0;background:var(--portal);border-radius:2px 2px 0 0;min-width:0}
+.yr button.dl{background:var(--amber)}
+.yr button[aria-pressed=true]{background:var(--navy)}
+.gauge{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#B3412F,#F8BB11 50%,#1F7A4D);direction:ltr}
+.gauge i{position:absolute;top:-5px;width:6px;height:26px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
+th button{border:0;background:none;color:inherit;font-weight:700;padding:0;min-height:32px;text-align:start}
+tr.sel td{background:var(--tint)}
+tbody tr{cursor:pointer}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.scroll{overflow-x:auto}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g2b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.guide{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.privacy{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="hin"><div class="brand">حابي · لوحات مصلحة الضرائب<span>ما يمكن أن تعرضه اللوحات في النسخة الأولى وفي المرحلة النهائية، وكيف يستخدمها الموظفون</span></div><p class="mock">نموذج تجريبي · بيانات توضيحية</p></div>
+<nav aria-label="اللوحات">
+<a href="#overview">نظرة القيادة</a><a href="#topics">1 · أكثر الأسئلة</a><a href="#quality">2 · الإجابات والتحويلات</a><a href="#gaps">3 · الثغرات وتحديثات القوانين</a><span class="nsep">المرحلة النهائية · رؤى للسياسات</span><a href="#patterns">4 · الأنماط والتكرار</a><a href="#outliers">5 · القيم الشاذة والارتباطات</a><a href="#segments">6 · النشاط والمحافظة وعمر المنشأة</a><a href="#tone">7 · استقبال التحديثات</a>
+</nav>
+</header>
+<main>
+<div class="filters" role="group" aria-label="عوامل التصفية">
+<div class="seg" id="period" role="group" aria-label="الفترة"><button type="button" data-p="7">7 أيام</button><button type="button" data-p="30">30 يوما</button><button type="button" data-p="90">90 يوما</button></div>
+<label class="f mvp">القناة <select id="channel"><option value="all">كل القنوات</option><option value="web">المحادثة على الويب</option><option value="widget">أداة الموقع</option><option value="wa">عرض واتساب</option></select></label>
+<label class="f mvp">اللغة <select id="lang"><option value="all">العربية والإنجليزية</option><option value="ar">العربية</option><option value="en">الإنجليزية</option></select></label>
+<p class="privacy" id="privacy">مبنية فقط على ما تحتفظ به النسخة الأولى: نص السؤال بعد إخفاء البيانات، والموضوع، والقناة، والوقت، وكيف انتهت الإجابة. لا أسماء ولا هواتف ولا أرقام قومية أو ضريبية، ولا منطقة ولا نشاط.</p>
+</div>
+<div id="view"></div>
+<details><summary>عن هذا النموذج</summary><p>كل الأرقام توضيحية، وُضعت لتبيّن ما تفعله كل لوحة. وهي متسقة مع شريحة اللوحات في العرض (30 يوما: 10,450 سؤالا، 35% خارج ساعات العمل، 61% حُلّت دون موظف). المستهدفات الموصوفة بأنها "مقترحة" من عندنا وليست رسمية. نصوص القوانين وتواريخها هي النصوص الـ11 المحمّلة في النسخة التجريبية الخاصة لحابي. اللوحات من 4 إلى 7 للمرحلة النهائية من خارطة الطريق، وتحتاج ربطا بأنظمة مصلحة الضرائب مع الموافقة والحوكمة، ولا تستطيع النسخة الأولى إنتاجها. أرقام المحافظات والأنشطة وعمر المنشآت مفترضة. أزرار مثل "استلام" و"إنشاء مهمة محتوى" و"اعتماد" تغيّر هذه الصفحة فقط، لهذا المشاهد.</p></details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const S={rep:null,tab:'overview',p:30,ch:'all',lg:'all',kpi:'q',topic:0,reason:null,cell:null,tickets:null,tasks:[],decree:'pending'};
+const CH={all:1,web:.58,widget:.27,wa:.15},LG={all:1,ar:.88,en:.12},PF={7:.24,30:1,90:3.05};
+const scale=()=>PF[S.p]*CH[S.ch]*LG[S.lg];
+const shift=()=>({all:0,web:-1,widget:1,wa:-3})[S.ch]+({all:0,ar:0,en:2})[S.lg];
+const per=()=>S.p==7?'اليوم':'الأسبوع';
+const KPI=[
+{id:'q',l:'الأسئلة المطروحة',v:()=>fmt(10450*scale()),t:'+9% عن الفترة السابقة',dir:'up',trend:[620,640,700,690,760,780,800,850,830,900,950,1010],def:'كل محادثة بدأت على أي قناة في الفترة. يعدّ الأسئلة لا الأشخاص: حابي لا يحفظ أي هوية.'},
+{id:'res',l:'حُلّت دون موظف',v:()=>(61+shift())+'%',t:'المستهدف المقترح 60%',dir:'up',trend:[52,54,55,57,56,58,59,60,60,61,61,62],def:'محادثات انتهت بإجابة دون تحويل إلى موظف. وعليه يقوم تقدير الوفر.'},
+{id:'ooh',l:'أُجيبت خارج ساعات العمل',v:()=>(S.ch=='wa'?48:35)+'%',t:'لا أحد يجيب عنها اليوم',dir:'up',trend:[31,33,32,34,33,35,34,36,35,35,36,35],def:'أسئلة طُرحت خارج الأحد إلى الخميس، 9:00 إلى 15:00 (ساعات عمل مفترضة). اليوم تنتظر يوم العمل التالي.'},
+{id:'hrs',l:'وقت الموظفين الموفّر (تقدير)',v:()=>'~'+fmt(1540*scale())+' س',t:'تقدير 6 إلى 15 دقيقة للسؤال',dir:'up',trend:[90,95,104,101,112,118,121,128,126,136,142,151],def:'الأسئلة المحلولة × دقائق الموظف للمكالمة أو الزيارة أو البريد (افتراضات نموذج الوفر). تقدير يُستبدل بخط أساس مكتب التجربة.'},
+{id:'time',l:'الوقت الوسيط حتى الإجابة الكاملة',v:()=>(S.ch=='wa'?13:11)+' ث',t:'المستهدف المقترح أقل من 10 ث',dir:'down',trend:[16,15,15,14,14,13,13,12,12,12,11,11],def:'من إرسال السؤال حتى الإجابة الكاملة الموثقة. النسخة التجريبية الخاصة اليوم: نحو 11 ثانية.'},
+{id:'help',l:'وُصفت بأنها مفيدة',v:()=>(82+shift())+'%',t:'من الإجابات التي حصلت على تقييم',dir:'up',trend:[74,75,77,76,78,79,80,80,81,81,82,82],def:'الإعجاب كنسبة من كل التقييمات. كل عدم إعجاب يذهب إلى قائمة ثغرات فريق المحتوى مع سؤاله بعد إخفاء البيانات.'}];
+const TOP=[
+{n:'النظام المبسط: من يستحق',s:31,c:4,law:['القانون 6 لسنة 2025، المادة 1','القانون 6 لسنة 2025، المادة 10'],o:[58,24,14,4],
+ qs:[['ينفع أدخل النظام الضريبي المبسط؟ حجم أعمالي [مبلغ] في السنة','Can I join the simplified regime? My turnover is [amount] a year'],['عندي محل ملابس ومش متسجل، أقدر أستفيد من القانون 6؟','I have a clothes shop and I am not registered. Can I benefit from Law 6?'],['لو حجم أعمالي أقل من 2 مليون، أدفع ضريبة كام؟','']],
+ a:'ربع الإجابات يحتاج أولا تحققا سريعا من حجم الأعمال. دليل من صفحة واحدة بشرائح حجم الأعمال الخمس سيجيب عن كثير منها قبل أن تُسأل.'},
+{n:'تعديلات القيمة المضافة والإقرارات',s:18,c:-2,law:['القانون 149 لسنة 2026، المادة 1'],o:[46,18,30,6],
+ qs:[['إيه اللي اتغير في ضريبة القيمة المضافة السنة دي؟','What changed in VAT this year?'],['امتى آخر ميعاد لتقديم إقرار القيمة المضافة؟','When is the VAT return deadline?']],
+ a:'أسئلة المواعيد تُحوّل كثيرا لأنها تعتمد على فترة إقرار الممول نفسه. أضف شرحا قصيرا للمواعيد في صفحات الإرشاد.'},
+{n:'إنهاء المنازعات الضريبية',s:14,c:61,law:['القانون 152 لسنة 2026، المادة 1'],o:[55,8,33,4],warn:'باب الطلبات الجديدة يُغلق 31 ديسمبر 2026',
+ qs:[['عايز أنهي نزاع ضريبي، لسه ينفع أقدم؟','I want to end a tax dispute. Can I still apply?'],['آخر يوم للتقديم في لجان إنهاء المنازعات إمتى؟','What is the last day to apply to the dispute committees?']],
+ a:'ارتفاع سريع قبل موعد 31 ديسمبر. حابي ينبّه إلى التاريخ في كل إجابة؛ فكّر في حملة توعية هذا الأسبوع.'},
+{n:'تسوية القانون 5 المنتهية',s:9,c:-12,law:['القانون 5 لسنة 2025، المادة 1'],o:[70,2,20,8],warn:'انتهى: حابي يوضح ذلك ويشير إلى البدائل الحالية',
+ qs:[['ينفع أسوي وضعي بالقانون 5 لسنة 2025؟','Can I settle my status under Law 5 of 2025?']],
+ a:'ما زال الناس يسألون عن نظام انتهى. حدّث الصفحات القديمة التي تصفه بأنه مفتوح.'},
+{n:'ضريبة الدمغة',s:7,c:3,law:['القانون 153 لسنة 2026، المادة 1'],o:[60,10,24,6],
+ qs:[['هل في ضريبة دمغة على عقد الإيجار؟','Is there stamp tax on a rent contract?']],a:'معظمها أُجيب جيدا. لا إجراء مطلوب هذه الفترة.'},
+{n:'تعديلات ضريبة الدخل',s:6,c:5,law:['القانون 151 لسنة 2026، المادة 1'],o:[52,14,28,6],
+ qs:[['إيه التعديلات الجديدة في قانون ضريبة الدخل؟','What are the new income tax amendments?']],a:'الأسئلة عامة. أسئلة المتابعة المقترحة تساعد الناس على تحديدها.'},
+{n:'الإجراءات الضريبية والإقرار',s:5,c:0,law:['القانون 150 لسنة 2026، المادة 1','القانون 7 لسنة 2025، المادة 1'],o:[48,12,34,6],
+ qs:[['أقدم إقراري الضريبي إزاي أونلاين؟','How do I file my tax return online?']],a:'كثير منها يحتاج ملف الممول نفسه. أضف رابط صفحات مساعدة الإقرار الإلكتروني في ملاحظة التحويل.'},
+{n:'موضوعات أخرى',s:10,c:2,law:[],o:[40,10,20,30],qs:[['هدفع جمارك كام على عربية مستوردة؟','(خارج النطاق)']],a:'الأسئلة خارج النطاق (الجمارك، العقارات) تُعتذر عنها بلطف وتُعدّ هنا.'}];
+const OUT=[['أُجيب مباشرة',44,'var(--navy)'],['أُجيب بعد تحقق سريع',17,'var(--portal)'],['حُوّل إلى موظف',26,'var(--amber)'],['خارج النطاق، اعتذار',13,'var(--line)']];
+const REASONS=[['معلومات لم يذكرها السائل',42,'missing'],['يحتاج ملف الممول',33,'file'],['غير موجود في مكتبة القوانين',25,'library']];
+const TICKETS=[
+['H-2041','إنهاء المنازعات الضريبية','يسأل هل يمكن أن يذهب ربط 2023 المطعون عليه إلى لجنة إنهاء المنازعات قبل 31 ديسمبر.','file','عرض واتساب','2 س'],
+['H-2040','النظام المبسط','حجم الأعمال قريب من حد 20 مليون جنيه؛ غير متأكد أي سنة تُحتسب.','missing','المحادثة على الويب','3 س'],
+['H-2038','تعديلات القيمة المضافة','يريد الموعد الدقيق للإقرار عن فترته.','file','أداة الموقع','5 س'],
+['H-2035','الإجراءات الضريبية','لا يستطيع دخول حساب الإقرار الإلكتروني؛ يحتاج إعادة تعيين.','file','المحادثة على الويب','1 ي'],
+['H-2033','أخرى','يسأل عن الضريبة العقارية على شقة موروثة.','library','المحادثة على الويب','1 ي'],
+['H-2031','النظام المبسط','نشاطان على بطاقة واحدة؛ يسأل هل يُحتسب الاثنان في حجم الأعمال.','missing','عرض واتساب','1 ي'],
+['H-2029','ضريبة الدمغة','يسأل عن ضريبة الدمغة على عقد توريد مع جهة حكومية.','library','أداة الموقع','2 ي'],
+['H-2027','تعديلات ضريبة الدخل','عامل حر يسأل أي نموذج يستخدم بعد التعديلات.','missing','المحادثة على الويب','2 ي']];
+const GAPS=[['تجديد البطاقة الضريبية المؤقتة',46,['أجدد البطاقة الضريبية المؤقتة إزاي؟','How do I renew a temporary tax card?']],['الإيصال الإلكتروني للأعمال المنزلية',31,['شغال من البيت، لازم أعمل إيصال إلكتروني؟','I work from home. Do I need e-receipts?']],['القائمة البيضاء: كيف أتقدم',19,['القائمة البيضاء بتاعة المصلحة أدخلها إزاي؟','How do I get on the Tax Authority white list?']]];
+const LAWS=[
+['القانون 6 لسنة 2025','حوافز للمشروعات التي لا يتجاوز حجم أعمالها 20 مليون جنيه (النظام المبسط)','ok','سارٍ',1210],
+['القانون 149 لسنة 2026','يعدّل قانون الضريبة على القيمة المضافة (القانون 67 لسنة 2016)','ok','سارٍ',700],
+['القانون 152 لسنة 2026','يجدد العمل بالقانون 79 لسنة 2016 بشأن إنهاء المنازعات الضريبية','warn','ينتهي 31 ديسمبر 2026 · 14 يوما',545],
+['القانون 5 لسنة 2025','تسوية أوضاع بعض الممولين','no','منتهٍ',350],
+['القانون 153 لسنة 2026','يعدّل قانون ضريبة الدمغة (القانون 111 لسنة 1980)','ok','سارٍ',270],
+['القانون 151 لسنة 2026','يعدّل قانون الضريبة على الدخل (القانون 91 لسنة 2005)','ok','سارٍ',235],
+['القانون 150 لسنة 2026','يعدّل قانون الإجراءات الضريبية الموحد (القانون 206 لسنة 2020)','ok','سارٍ',120],
+['القانون 7 لسنة 2025','يعدّل قانون الإجراءات الضريبية الموحد (القانون 206 لسنة 2020)','ok','سارٍ',80],
+['قرار وزير المالية 420 لسنة 2025','قرار وزير المالية (أكتوبر 2025)','ok','سارٍ',60],
+['القانون 148 لسنة 2026','يعدّل رسم تنمية الموارد المالية للدولة (القانون 147 لسنة 1984)','ok','سارٍ',40],
+['القانون 154 لسنة 2026','حصة الخزانة من صافي أرباح الشركات المملوكة للدولة','ok','سارٍ',15]];
+
+const FINAL={
+patterns:['الأسئلة بعد إخفاء البيانات من كل القنوات (موجودة في النسخة الأولى)','بموافقة: ربط بالرقم الضريبي للمنشأة لعدّ الأسئلة المتكررة من المنشأة نفسها','تقويم الإقرارات وتواريخ نشر القوانين'],
+outliers:['الأسئلة بعد إخفاء البيانات ونتائجها','سجل مصلحة الضرائب: كود النشاط، المحافظة، تاريخ التسجيل','منظومتا الفاتورة والإيصال الإلكتروني: شرائح حجم الأعمال، ونسبة الاستخدام','سجلات الإقرار والانضمام: التأخر في الإقرار، والاستفادة من التسهيلات'],
+segments:['سجل مصلحة الضرائب: كود النشاط (القطاع)، المحافظة، تاريخ التسجيل (عمر المنشأة)','حجم أعمال الفاتورة والإيصال الإلكتروني لتقدير من يستحق النظام المبسط','سجلات الانضمام لمعرفة من تقدّم بعد أن سأل'],
+tone:['نص السؤال بعد إخفاء البيانات، يقرؤه نموذج للنبرة والالتباس مُختبر على العامية المصرية','تواريخ النشر والسريان من مكتبة القوانين','تقييمات الإعجاب وعدم الإعجاب على الإجابات']};
+const finalBanner=t=>`<div class="final"><span class="tag">المرحلة النهائية · تحتاج ربطا</span><div><p><b>غير متاحة في النسخة الأولى.</b> النشاط والمحافظة وعمر المنشأة تأتي من أنظمة مصلحة الضرائب لا من سجلات المحادثة، والنسخة الأولى لا تحتفظ بأي منها. لا تُربط إلا بموافقة، بعد مراجعة لحماية البيانات وفق القانون 151 لسنة 2020 وتحت حوكمة المصلحة، ولا تُعرض إلا لمجموعات من 20 منشأة أو أكثر. بيانات توضيحية.</p><ul>${FINAL[t].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+const rnd=(i,j)=>{const x=Math.sin(i*12.9898+j*78.233)*43758.5453;return x-Math.floor(x)};
+const DIMS={industry:['تجارة التجزئة','الأغذية والمطاعم','التشييد والمقاولات','الورش الصناعية','الخدمات المهنية','النقل والخدمات اللوجستية','السياحة والفنادق','تكنولوجيا المعلومات والخدمات الرقمية','الزراعة والأعمال الزراعية'],
+gov:['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','بورسعيد','أسيوط','سوهاج','أسوان','البحر الأحمر'],
+age:['أقل من سنة','1 إلى 3 سنوات','3 إلى 5 سنوات','5 إلى 10 سنوات','أكثر من 10 سنوات']};
+const DIMN={industry:'حسب النشاط',gov:'حسب المحافظة',age:'حسب عمر المنشأة'};
+const MET=[['q','أسئلة لكل 1,000 منشأة مسجلة',''],['elig','مستحقون للنظام المبسط ولم ينضموا','%'],['hand','حُوّلت إلى موظف','%'],['conv','تقدموا خلال 60 يوما من السؤال','%'],['conf','مؤشر الالتباس (0 إلى 100)','']];
+const SEGOVR={'التشييد والمقاولات':{hand:52,conf:71},'تكنولوجيا المعلومات والخدمات الرقمية':{q:96,conf:38},'أقل من سنة':{q:142,conv:9,elig:58,conf:69},'أكثر من 10 سنوات':{q:31,elig:12},'سوهاج':{elig:54,conv:11},'أسيوط':{elig:49,conv:12},'البحر الأحمر':{q:118,conf:66},'السياحة والفنادق':{q:104,conf:64},'القاهرة':{q:84}};
+function segRows(dim){return DIMS[dim].map((n,i)=>{const k=dim.length;const r={n,q:Math.round(35+rnd(i,k)*70),elig:Math.round(18+rnd(i,k+1)*28),hand:Math.round(18+rnd(i,k+2)*16),conv:Math.round(14+rnd(i,k+3)*20),conf:Math.round(35+rnd(i,k+4)*28)};return Object.assign(r,SEGOVR[n]||{})})}
+const SEGACT=r=>r.elig>45?'منشآت مستحقة كثيرة لم تنضم: تواصل موجّه بدليل من صفحة واحدة عن النظام المبسط، ثم قياس الانضمام مقارنة بمجموعة ضابطة.':r.hand>45?'التحويلات مرتفعة: هذه الأسئلة تحتاج ملف المنشأة. زوّد الموظفين بنموذج إجابة جاهز وأضف تحققا سريعا للمعلومات الناقصة الشائعة.':r.conv<12?'قليلون يتقدمون بعد السؤال: راجع خطوات التقديم بحثا عن العقبات وأضف دليلا خطوة بخطوة في نهاية كل إجابة.':r.conf>62?'الالتباس مرتفع: أعد كتابة الإرشاد لهذه المجموعة بلغة بسيطة واختبره بمجموعة أسئلة حابي.':'ضمن المعدل الطبيعي. استمر في المتابعة.';
+const OUTL=[
+{n:'البحر الأحمر · أسئلة القيمة المضافة 3.4 أضعاف المتوقع',d:'المحافظة × الموضوع، الأسبوع 50',s:[22,25,24,27,23,26,29,88],exp:[18,32],why:'عدد الأسبوع أعلى بكثير من نطاق الأسابيع السبعة السابقة (الدرجة المعيارية 5.1). ويتزامن مع موسم السياحة المرتفع وتعديلات القيمة المضافة في القانون 149 لسنة 2026.',a:'أرسل للفنادق وشركات السياحة مذكرة قصيرة عن القيمة المضافة عبر مأمورية البحر الأحمر، وأضف إلى حابي تحققا سريعا عن خدمات الفنادق.'},
+{n:'التشييد · التحويلات ضعف المتوسط',d:'النشاط × النتيجة، 30 يوما',s:[27,29,31,33,38,44,49,52],exp:[22,32],why:'52% من أسئلة التشييد تنتهي بتحويل، مقابل 26% إجمالا. معظمها "يحتاج ملف الممول": حالات الخصم من المنبع على العقود.',a:'اكتب نموذج إجابة للموظفين عن الخصم على العقود، واسأل فريق السياسات هل القاعدة نفسها تحتاج دليلا أوضح.'},
+{n:'منشآت عمرها أقل من سنة · "هل يلزمني التسجيل؟"',d:'عمر المنشأة × الموضوع، 30 يوما',s:[30,31,33,32,35,37,39,41],exp:[24,34],why:'41% من أسئلة المنشآت الجديدة عن هل وكيف تسجل، وتتزايد منذ 8 أسابيع. تاريخ التسجيل يأتي من السجل.',a:'أضف مسار "نشاط جديد" إلى صفحات التسجيل وإلى الشاشة الأولى لحابي، ونسّق مع خدمات تأسيس الشركات.'},
+{n:'الجيزة · أسئلة الإيصال الإلكتروني 2.8 ضعف بعد حملة رسائل',d:'المحافظة × الموضوع، بعد حملة',s:[40,42,39,44,41,43,118,96],exp:[34,50],why:'القفزة بدأت يوم إرسال رسالة توعية. معظم السائلين يعملون من المنزل وغير متأكدين هل تنطبق عليهم قواعد الإيصال الإلكتروني.',a:'الحملة نجحت لكنها أثارت سؤالا بلا إجابة. انشر إرشاد الإيصال الإلكتروني للأعمال المنزلية (وهو أيضا ثغرة في اللوحة 3).'},
+{n:'الخدمات المهنية · عدم الإعجاب بإجابات ضريبة الدخل 3 أضعاف',d:'النشاط × تقييم الإجابات، بعد القانون 151 لسنة 2026',s:[6,7,6,8,7,15,19,21],exp:[4,10],why:'بعد تعديلات ضريبة الدخل، يقيّم المحاسبون والاستشاريون الإجابات عن القواعد الجديدة أقل كثيرا من غيرهم.',a:'اطلب من المختص الضريبي مراجعة إجابات القانون 151؛ المهنيون يحتاجون غالبا نص المادة بجانب النص القديم (الملحق A5).'}];
+const CM=['مؤشر الالتباس','معدل التحويل','معدل التأخر في الإقرار','الانضمام للنظام المبسط','استخدام الفاتورة الإلكترونية'];
+const CR=[[1,.58,.62,-.48,-.30],[.58,1,.41,-.22,-.12],[.62,.41,1,-.39,-.35],[-.48,-.22,-.39,1,.55],[-.30,-.12,-.35,.55,1]];
+function corrPts(i,j){const r=CR[i][j];return DIMS.gov.map((n,k)=>{const x=rnd(k,i+7);const e=rnd(k,j+19)-.5;return {n,x,y:Math.max(0,Math.min(1,.5+r*(x-.5)+e*Math.sqrt(1-r*r)*1.25))}})}
+const CRv=(i,j)=>{const a=Math.min(i,j),b=Math.max(i,j);return pearson(corrPts(a,b))};
+function pearson(a){const n=a.length,mx=a.reduce((s,p)=>s+p.x,0)/n,my=a.reduce((s,p)=>s+p.y,0)/n;let sxy=0,sx=0,sy=0;a.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sx+=(p.x-mx)**2;sy+=(p.y-my)**2});return sxy/Math.sqrt(sx*sy)}
+const corrColor=r=>r>=0?`rgba(31,95,168,${.15+Math.abs(r)*.85})`:`rgba(248,187,17,${.15+Math.abs(r)*.85})`;
+const REP=[
+['حجم أعمال أي سنة يُحتسب للنظام المبسط؟',1840,34,22,'الإجابة صحيحة لكنها مجردة. أضف مثالا محلولا بالتواريخ.'],
+['هل ما زلت مطالبا بتقديم إقرار إذا انضممت للنظام المبسط؟',1215,29,18,'الناس يتوقعون "لا إقرار". ابدأ الإجابة بما يجب تقديمه ومتى.'],
+['كيف أحصل على حساب إيصال إلكتروني لنشاط منزلي؟',930,41,35,'غير موجود في مكتبة القوانين بعد (ثغرة في اللوحة 3). انشر الإرشاد ثم أعد الاختبار.'],
+['هل ما زال بإمكاني التقدم لإنهاء نزاع ضريبي؟',880,18,9,'الإجابة واضحة؛ التكرار سببه موعد 31 ديسمبر لا الالتباس.'],
+['ما الذي تغيّر في ضريبة الدمغة على العقود؟',540,26,21,'الإجابة تستشهد بالمادة لكنها لا تقول من يدفع. أضف هذا السطر.']];
+const YR=Array.from({length:52},(_,w)=>{let v=180+Math.sin(w/52*6.28)*25+rnd(w,3)*40;if(w>=8&&w<=17)v+=120*(1-Math.abs(w-12.5)/6);if(w==29||w==30)v+=170;if(w>=48)v+=(w-47)*45;return Math.round(v)});
+const YRNOTE=w=>w>=8&&w<=17?'موسم الإقرارات السنوية: أسئلة عن الإقرار والمواعيد والمستندات.':w==29||w==30?'نشر القوانين الضريبية من 148 إلى 154 لسنة 2026: قفزة في أسئلة "ما الذي تغيّر؟".':w>=48?'الاقتراب من موعد 31 ديسمبر 2026 لإنهاء المنازعات الضريبية (القانون 152 لسنة 2026).':'أسبوع عادي: أسئلة النظام المبسط والقيمة المضافة في المقدمة.';
+const UPD=[
+{n:'القانون 149 لسنة 2026 · تعديلات القيمة المضافة',d:'نُشر يوليو 2026',tone:[-5,-18,-31,-36,-34,-30,-26,-24,-21,-19,-16,-15,-13,-12],conf:47,flag:true,ph:[['يعني إيه الكلام ده؟ هدفع زيادة ولا لأ؟','So what does this mean? Do I pay more or not?'],['محدش فاهم التعديل الجديد بيطبق من إمتى','Nobody understands when the new change applies']],a:'مُنبَّه عليه: ظل الالتباس فوق 40% لأسبوعين. انشر مذكرة بلغة بسيطة بعنوان "ما الذي يتغير بالنسبة لك" مع تواريخ السريان، وثبّتها في إجابات حابي.'},
+{n:'القانون 151 لسنة 2026 · تعديلات ضريبة الدخل',d:'نُشر يوليو 2026',tone:[-2,-9,-14,-17,-15,-12,-10,-8,-7,-6,-5,-4,-4,-3],conf:33,flag:false,ph:[['التعديل ده بيأثر على المرتبات؟','Does this change affect salaries?']],a:'انخفاض طفيف يتعافى. راقب الخدمات المهنية (قائمة القيم الشاذة).'},
+{n:'القانون 152 لسنة 2026 · تجديد إنهاء المنازعات الضريبية',d:'نُشر يوليو 2026',tone:[12,18,22,20,19,17,16,15,14,14,13,12,12,11],conf:15,flag:false,ph:[['كويس إنهم مدوا، هقدم قبل آخر السنة','Good that they extended it, I will apply before year end']],a:'استُقبل جيدا. ذكّر الناس بموعد 31 ديسمبر.'},
+{n:'القانون 153 لسنة 2026 · تعديلات ضريبة الدمغة',d:'نُشر يوليو 2026',tone:[-4,-12,-22,-26,-27,-25,-24,-22,-21,-20,-20,-19,-18,-18],conf:42,flag:true,ph:[['مين اللي يدفع الدمغة، أنا ولا الطرف التاني؟','Who pays the stamp tax, me or the other party?']],a:'مُنبَّه عليه: النبرة السلبية لا تتعافى. معظم الالتباس حول من يدفع؛ أضف سطرا واضحا إلى الإرشاد وإلى إجابة حابي.'},
+{n:'القانون 6 لسنة 2025 · النظام المبسط',d:'سارٍ منذ 2025',tone:[8,14,19,21,22,23,24,24,25,25,26,26,26,27],conf:21,flag:false,ph:[['النظام المبسط ده حلو، بس أقدم إزاي؟','The simplified regime is good, but how do I apply?']],a:'إيجابي. الأسئلة الآن عن طريقة التقديم: دليل خطوة بخطوة سيرفع الانضمام.'}];
+
+const GUIDE={
+overview:['الشهر في لمحة: الطلب، وكم يحل حابي وحده، والمساعدة خارج ساعات العمل، والوقت الموفّر، والجودة مقابل المستهدفات المقترحة.','القيادة ووزارة المالية.','اضغط على بطاقة لترى اتجاهها وطريقة حسابها. اضغط على ساعة في الخريطة الحرارية. غيّر الفترة أو القناة في الأعلى.'],
+topics:['أكثر ما يسأل عنه الناس، وما يتزايد، والأسئلة بعد إخفاء البيانات وراء كل موضوع، والمواد التي يستشهد بها حابي.','مركز اتصال 16395 وفرق الإرشاد والتوعية.','اضغط على موضوع للتفاصيل. رتّب حسب "المتزايدة" لرصد القفزات مبكرا. ابحث بكلمة.'],
+quality:['كيف تنتهي كل محادثة، ولماذا يحوّل حابي، وطابور التحويلات المباشر مع ملخص للموظف.','جودة الخدمة ومكتب الموظفين.','اضغط على سبب لتصفية الطابور. استلم تذكرة ثم علّمها محلولة.'],
+patterns:['الأنماط الموسمية على مدار العام، وما يسبب القفزات، والأسئلة التي يكررها الناس.','فرق السياسات والإرشاد والتواصل في وزارة المالية.','اضغط على أي أسبوع لترى سببه. اضغط على سؤال متكرر لترى الحل المقترح.'],
+outliers:['قفزات أو معدلات غير معتادة حسب المحافظة والنشاط وعمر المنشأة، وكيف تتحرك المؤشرات الرئيسية معا.','محللو السياسات وقيادة مصلحة الضرائب.','اضغط على قيمة شاذة لتراها مقابل نطاقها المتوقع. اضغط على خلية في المصفوفة لترى الانتشار وراءها.'],
+segments:['الأسئلة والتحويلات والانضمام والمنشآت المستحقة التي لم تنضم، حسب النشاط والمحافظة وعمر المنشأة.','صناع السياسات والمأموريات الإقليمية.','بدّل بين النشاط والمحافظة وعمر المنشأة. اختر مؤشرا، رتّب الجدول، اضغط على صف لأهم موضوعاته وإجراء مقترح.'],
+tone:['كيف استُقبل كل تحديث ضريبي: النبرة والالتباس في الأسئلة خلال 14 يوما بعد نشره.','فرق التواصل والسياسات.','اضغط على تحديث لترى منحنى النبرة وعبارات نموذجية بعد إخفاء البيانات وما يجب فعله. التحديثات المنبَّه عليها استُقبلت بشكل سيئ.'],
+gaps:['أسئلة لم يستطع حابي الإجابة عنها، ومكتبة القوانين بتواريخ السريان والانتهاء، والنصوص الجديدة التي يرصدها الفحص الأسبوعي.','فريق المحتوى والفريق القانوني.','أنشئ مهمة محتوى من ثغرة وحرّكها عبر اللوحة. اعتمد نصا جديدا أو ارفضه.']};
+const TITLES={patterns:'الأنماط والأسئلة المتكررة',outliers:'القيم الشاذة والارتباطات',segments:'حسب النشاط والمحافظة وعمر المنشأة',tone:'استقبال التحديثات: مؤشر النبرة',overview:'نظرة القيادة',topics:'أكثر الأسئلة',quality:'الإجابات والتحويلات',gaps:'الثغرات وتحديثات القوانين'};
+const guide=t=>`<h1>${TITLES[t]}</h1><div class="guide"><div><b>ما تعرضه</b><p>${GUIDE[t][0]}</p></div><div><b>من يستخدمها</b><p>${GUIDE[t][1]}</p></div><div><b>جرّبها</b><p>${GUIDE[t][2]}</p></div></div>`;
+const axis=n=>{const l=[];for(let i=n;i>0;i--)l.push(i==1?'الآن':(S.p==7?'ي-':'أ-')+(i-1));return '<div class="axis">'+l.map(x=>`<span>${x}</span>`).join('')+'</div>'};
+const spark=(arr,suf='')=>`<div class="spark">${arr.map(v=>`<div style="height:${Math.round(v/Math.max(...arr)*100)}%"><span>${v}${suf}</span></div>`).join('')}</div>`+axis(arr.length);
+function heatColor(v){const a=[[237,246,254],[67,143,206],[10,47,149]];const t=Math.min(1,v);const k=t<.5?0:1,f=t<.5?t*2:(t-.5)*2;const c=a[k].map((x,i)=>Math.round(x+(a[k+1][i]-x)*f));return `rgb(${c})`}
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function heatVal(d,h){const work=d<5&&h>=9&&h<15;let base=Math.exp(-((h-13)**2)/30)*.8+Math.exp(-((h-21)**2)/12)*.55;if(h<7)base*=.15;if(d>=5)base*=.75;if(work)base*=1.1;return {v:Math.min(1,base),work}}
+function overview(){
+const k=KPI.find(x=>x.id==S.kpi);
+let heat='<div class="heat"><span></span>'+Array.from({length:24},(_,h)=>`<span>${h%3==0?h:''}</span>`).join('');
+DAYS.forEach((d,di)=>{heat+=`<span>${d}</span>`;for(let h=0;h<24;h++){const x=heatVal(di,h);const n=Math.round(x.v*62*scale()/ (S.p==7?1:1));heat+=`<button type="button" data-cell="${di}-${h}" aria-pressed="${S.cell==di+'-'+h}" aria-label="${d} ${h}:00، نحو ${n} سؤالا${x.work?'':'، خارج ساعات العمل'}" style="background:${heatColor(x.v)}"></button>`}});
+heat+='</div>';
+let cellInfo='اضغط على أي ساعة لترى كم سؤالا ورد فيها.';
+if(S.cell){const [d,h]=S.cell.split('-').map(Number);const x=heatVal(d,h);cellInfo=`<b>${DAYS[d]}، ${h}:00 إلى ${h+1}:00:</b> نحو ${fmt(x.v*62*scale())} سؤالا في الفترة، ${x.work?'داخل ساعات العمل.':'<b>خارج ساعات العمل</b>: لا أحد يجيب عنها اليوم.'}`}
+const chs=[['web','المحادثة على الويب',58],['widget','أداة الموقع',27],['wa','عرض واتساب',15]];
+return guide('overview')+`<div class="tiles">${KPI.map(x=>`<button type="button" class="tile" data-kpi="${x.id}" aria-pressed="${x.id==S.kpi}"><span class="v">${x.v()}</span><span class="l">${x.l}</span><span class="t ${x.dir=='up'?'up':'up'}">${x.t}</span></button>`).join('')}</div>
+<p class="hint">آخر ${S.p} يوما · ${S.ch=='all'?'كل القنوات':document.querySelector('#channel option[value='+S.ch+']').textContent} · ${S.lg=='all'?'العربية والإنجليزية':S.lg=='ar'?'العربية':'الإنجليزية'}</p>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2>${k.l}: الاتجاه حسب ${per()}</h2>${spark(k.trend.map(v=>k.id=='q'||k.id=='hrs'?Math.round(v*CH[S.ch]*LG[S.lg]*(S.p==7?.24*4.3:1)):v),k.id=='res'||k.id=='ooh'||k.id=='help'?'%':k.id=='time'?'ث':'')}<p class="def"><b>طريقة الحساب:</b> ${k.def}</p></div>
+<div class="card"><h2>الجودة مقابل المستهدفات المقترحة</h2>
+${[['حُلّت دون موظف',61+shift(),60],['صحة الاستشهادات (فحص أسبوعي لعينة من 100 إجابة)',98,90],['الاعتذار الصحيح عن الأسئلة خارج النطاق',96,95],['وُصفت بأنها مفيدة',82+shift(),80]].map(([n,v,t])=>`<div class="prog"><div class="top"><span>${n}</span><b>${v}% <span class="${v>=t?'up':'down'}">${v>=t?'✓':'أقل من'} المستهدف ${t}%</span></b></div><div class="tr"><i style="width:${v}%"></i><b style="right:${t}%"></b></div></div>`).join('')}
+<p class="legend"><span><span class="sw" style="background:var(--blue)"></span>هذه الفترة</span><span><span class="sw" style="background:var(--amber)"></span>المستهدف المقترح</span></p></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>متى يسأل الناس</h2><div class="scroll">${heat}</div><p class="legend"><span><span class="sw" style="background:${heatColor(.05)}"></span>قليل</span><span><span class="sw" style="background:${heatColor(.5)}"></span>متوسط</span><span><span class="sw" style="background:${heatColor(1)}"></span>كثير</span><span>ساعات العمل المفترضة الأحد إلى الخميس، 9:00 إلى 15:00</span></p><p class="def" id="cellinfo">${cellInfo}</p></div>
+<div class="card"><h2>حسب القناة</h2><div class="rows">${chs.map(([id,n,p])=>`<button type="button" class="row" data-ch="${id}" aria-pressed="${S.ch==id}"><span class="n">${n}</span><span class="bar"><i style="width:${p/58*100}%"></i></span><span class="p">${p}%</span></button>`).join('')}</div><p class="hint">اضغط على قناة لتصفية كل اللوحات. واتساب في النسخة الأولى عرض على رقم اختبار خاص بالفريق.</p></div>
+</div>`}
+function topics(){
+const q=($('search')?.value||'').toLowerCase();
+let list=TOP.map((t,i)=>({...t,i})).filter(t=>!q||t.n.toLowerCase().includes(q)||t.qs.some(x=>(x[0]+x[1]).toLowerCase().includes(q)));
+if(S.sort=='rise')list.sort((a,b)=>b.c-a.c);
+const t=TOP[S.topic]||TOP[0];const tot=10450*scale();
+const tr=Array.from({length:12},(_,i)=>Math.round(t.s*tot/100/(S.p==90?12:S.p==7?7:4.3)*(1+(t.c/100)*(i-11)/11*1.2)));
+return guide('topics')+`<div class="grid g2">
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h2>نصيب كل موضوع من الأسئلة</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="search" type="search" placeholder="ابحث في الموضوعات أو الأسئلة" value="${q.replace(/"/g,'&quot;')}" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px">
+<div class="seg" role="group" aria-label="الترتيب"><button type="button" data-sort="share" aria-pressed="${S.sort!='rise'}">الأكثر سؤالا</button><button type="button" data-sort="rise" aria-pressed="${S.sort=='rise'}">المتزايدة</button></div></div></div>
+<div class="rows" style="margin-top:8px">${list.map(x=>`<button type="button" class="row" data-topic="${x.i}" aria-pressed="${x.i==S.topic}"><span class="n">${x.n}${x.warn?' ⚠︎':''}</span><span class="bar"><i style="width:${x.s/31*100}%"></i></span><span class="p">${x.s}% <span class="chg ${x.c>0?'up':x.c<0?'down':''}">${x.c>0?'▲':x.c<0?'▼':'•'} ${Math.abs(x.c)}%</span></span></button>`).join('')||'<p class="empty">لا يوجد موضوع مطابق.</p>'}</div>
+<p class="hint">التغير مقارنة بالفترة السابقة. ▲ يتزايد، ▼ يتراجع.</p></div>
+<div class="card"><h2>${t.n}</h2><p style="margin:0 0 6px">${fmt(t.s*tot/100)} سؤالا في الفترة ${t.warn?`<span class="pill warn">${t.warn}</span>`:''}</p>
+<b style="font-size:14px">الاتجاه حسب ${S.p==7?'اليوم':'الأسبوع'}</b>${spark(tr)}
+<b style="font-size:14px;display:block;margin-top:10px">كيف انتهت</b><div class="stack">${t.o.map((v,i)=>`<i style="width:${v}%;background:${OUT[[0,1,2,3][i]][2]}" title="${OUT[i][0]} ${v}%"></i>`).join('')}</div>
+<p class="legend">${t.o.map((v,i)=>`<span><span class="sw" style="background:${OUT[i][2]}"></span>${OUT[i][0]} ${v}%</span>`).join('')}</p>
+<b style="font-size:14px">أسئلة نموذجية بعد إخفاء البيانات</b>${t.qs.map(([a,e])=>`<div class="q"><span class="${/[\u0600-\u06FF]/.test(a)?'ar':''}" ${/[\u0600-\u06FF]/.test(a)?'lang="ar"':''}>${a}</span>${e?`<span class="en">${e}</span>`:''}</div>`).join('')}
+${t.law.length?`<b style="font-size:14px">الأكثر استشهادا</b><div class="chips">${t.law.map(l=>`<span class="chip">${l}</span>`).join('')}</div>`:''}
+<p class="act"><b>إجراء مقترح:</b> ${t.a}</p></div></div>`}
+function quality(){
+const s=scale();if(!S.tickets)S.tickets=TICKETS.map(x=>({id:x[0],topic:x[1],sum:x[2],r:x[3],ch:x[4],wait:x[5],st:'جديدة'}));
+const shown=S.tickets.filter(x=>!S.reason||x.r==S.reason);
+return guide('quality')+`<div class="grid g2b">
+<div class="card"><h2>كيف تنتهي المحادثات</h2><div class="stack" style="height:34px">${OUT.map(o=>`<i style="width:${o[1]}%;background:${o[2]}"></i>`).join('')}</div>
+<div class="rows">${OUT.map(o=>`<div class="row" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto"><span class="n"><span class="sw" style="background:${o[2]}"></span>${o[0]}</span><span class="bar"><i style="width:${o[1]/44*100}%;background:${o[2]}"></i></span><span class="p">${o[1]}% · ${fmt(o[1]*104.5*s)}</span></div>`).join('')}</div>
+<p class="hint">أُجيب (61%) = مباشرة أو بعد تحقق سريع بضغطة واحدة. خارج النطاق: الجمارك والعقارات وموضوعات غير ضريبية أخرى.</p></div>
+<div class="card"><h2>لماذا حوّل حابي</h2><div class="rows">${REASONS.map(r=>`<button type="button" class="row" data-reason="${r[2]}" aria-pressed="${S.reason==r[2]}"><span class="n">${r[0]}</span><span class="bar"><i style="width:${r[1]/42*100}%"></i></span><span class="p">${r[1]}%</span></button>`).join('')}</div>
+<p class="act"><b>ماذا يفعل الموظفون:</b> "معلومات لم تُذكر" تقل عندما يسأل التحقق السريع سؤالا إضافيا. "يحتاج الملف" يذهب إلى الموظف الذي يستطيع فتحه. "غير موجود في المكتبة" يذهب إلى فريق المحتوى (اللوحة 3).</p></div></div>
+<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2>طابور التحويلات ${S.reason?`· ${REASONS.find(r=>r[2]==S.reason)[0]}`:''}</h2>${S.reason?'<button type="button" class="btn" data-reason="">اعرض كل الأسباب</button>':''}</div>
+<div class="scroll"><table><thead><tr><th>التذكرة</th><th>الموضوع</th><th>ملخص كتبه حابي للموظف (بعد إخفاء البيانات)</th><th>القناة</th><th>الانتظار</th><th>الحالة</th><th></th></tr></thead><tbody>
+${shown.map(x=>`<tr><td><b>${x.id}</b></td><td>${x.topic}</td><td>${x.sum}</td><td>${x.ch}</td><td>${x.wait}</td><td><span class="pill ${x.st=='محلولة'?'ok':x.st=='قيد المعالجة'?'warn':'no'}">${x.st}</span></td><td>${x.st=='جديدة'?`<button type="button" class="btn" data-take="${x.id}">استلام</button>`:x.st=='قيد المعالجة'?`<button type="button" class="btn solid" data-done="${x.id}">علّمها محلولة</button>`:''}</td></tr>`).join('')}
+</tbody></table></div><p class="hint">التحويل يحمل المحادثة بعد إخفاء البيانات وملخص حابي، فلا يكرر الممول سؤاله.</p></div>`}
+function gaps(){
+const col=st=>S.tasks.filter(t=>t.st==st).map(t=>`<div class="task"><b>${t.n}</b><span class="hint" style="margin:0">${t.c} سؤالا بلا إجابة</span>${st!='منشورة'?`<button type="button" class="btn" data-move="${t.n}">${st=='للصياغة'?'أرسل للمراجعة القانونية':'انشر في المكتبة'}</button>`:'<span class="pill ok">حابي يجيب عن هذا الآن</span>'}</div>`).join('')||'<p class="empty">لا شيء هنا بعد.</p>';
+return guide('gaps')+`<div class="grid g2b">
+<div class="card"><h2>أسئلة لم يستطع حابي الإجابة عنها</h2>${GAPS.map(g=>{const has=S.tasks.some(t=>t.n==g[0]);return `<div class="q" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>${g[0]}</b> · ${fmt(g[1]*PF[S.p]*CH[S.ch]*LG[S.lg])} سؤالا<span class="ar" lang="ar" style="margin-top:4px">${g[2][0]}</span><span class="en">${g[2][1]}</span></div>${has?'<span class="pill ok">أُنشئت المهمة</span>':`<button type="button" class="btn solid" data-gap="${g[0]}">إنشاء مهمة محتوى</button>`}</div>`}).join('')}
+<p class="hint">تغذيها أيضا تقييمات عدم الإعجاب. وكل ثغرة تصبح سؤال اختبار جديدا.</p></div>
+<div class="card"><h2>مهام المحتوى</h2><div class="board">${['للصياغة','في المراجعة القانونية','منشورة'].map(st=>`<div class="col"><h3>${st}</h3>${col(st)}</div>`).join('')}</div></div></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>مكتبة القوانين</h2><div class="scroll"><table><thead><tr><th>النص</th><th>ما يغطيه</th><th>الحالة</th><th>مرات الاستشهاد (30 يوما)</th></tr></thead><tbody>${LAWS.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td><span class="pill ${l[2]}">${l[3]}</span></td><td style="text-align:end">${fmt(l[4]*CH[S.ch]*LG[S.lg])}</td></tr>`).join('')}</tbody></table></div><p class="hint">الحالة تُحسب من تاريخ انتهاء كل نص، فتنبّه الإجابات إلى المواعيد وتتوقف عن الاعتماد على النص بعد انتهائه.</p></div>
+<div class="card"><h2>الفحص الأسبوعي للقوانين</h2><p class="def" style="margin-top:0">آخر تشغيل: 15 ديسمبر 2026 · فُحص 11 نصا مقابل المصادر الرسمية.</p>
+<div class="q"><b>ينتهي قريبا:</b> القانون 152 لسنة 2026، تُغلق طلبات المنازعات الجديدة في 31 ديسمبر 2026. حابي ينبّه إلى ذلك في كل إجابة عن هذا الموضوع.</div>
+<div class="q"><b>نص جديد مرصود (مثال):</b> قرار تنفيذي قد يؤثر على النظام المبسط.<br>${S.decree=='pending'?'<span style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn solid" data-decree="ok">اعتمد وفهرس</button><button type="button" class="btn" data-decree="no">غير ذي صلة</button></span>':S.decree=='ok'?'<span class="pill ok">اعتُمد: فُهرس بتاريخ سريانه</span>':'<span class="pill no">عُلّم غير ذي صلة</span>'}</div>
+<p class="act">لا يصل أي نص جديد إلى الإجابات قبل أن يعتمده شخص من الفريق القانوني.</p></div></div>`}
+
+function patterns(){const w=S.week??51;const mx=Math.max(...YR);
+return guide('patterns')+finalBanner('patterns')+`<div class="card" style="margin-top:16px"><h2>الأسئلة أسبوعيا، آخر 12 شهرا</h2>
+<div class="yr">${YR.map((v,i)=>`<button type="button" data-week="${i}" aria-pressed="${i==w}" class="${(i>=8&&i<=17)||i==29||i==30||i>=48?'dl':''}" style="height:${v/mx*100}%" aria-label="الأسبوع ${i+1}: نحو ${fmt(v*10)} سؤالا"></button>`).join('')}</div>
+<div class="axis"><span>يناير</span><span>مارس</span><span>مايو</span><span>يوليو</span><span>سبتمبر</span><span>نوفمبر</span><span>ديسمبر</span></div>
+<p class="legend"><span><span class="sw" style="background:var(--amber)"></span>فترة موعد نهائي أو قانون جديد</span><span><span class="sw" style="background:var(--portal)"></span>أسبوع عادي</span></p>
+<p class="def"><b>الأسبوع ${w+1}: نحو ${fmt(YR[w]*10)} سؤالا.</b> ${YRNOTE(w)}</p>
+<p class="act"><b>نمط يستحق التحرك:</b> تبلغ الأسئلة ذروتها في موسم الإقرارات وبعد كل قانون جديد. عزّز مركز الاتصال وانشر الإرشاد قبل الذروة <i>بأسبوعين</i>، لا بعدها.</p></div>
+<div class="card" style="margin-top:16px"><h2>الأسئلة المتكررة</h2><div class="scroll"><table><thead><tr><th>السؤال (مجموعة)</th><th>مرات السؤال</th><th>أُعيد في المحادثة نفسها</th><th>أعادته المنشأة نفسها خلال 30 يوما*</th></tr></thead><tbody>
+${REP.map((r,i)=>`<tr data-rep="${i}" class="${S.rep==i?'sel':''}"><td><b>${r[0]}</b></td><td>${fmt(r[1]*PF[S.p])}</td><td>${r[2]}%</td><td>${r[3]}%</td></tr>`).join('')}</tbody></table></div>
+<p class="hint">*يحتاج ربطا بموافقة بالرقم الضريبي للمنشأة. "أُعيد في المحادثة نفسها" يعمل في النسخة الأولى.</p>
+${S.rep!=null?`<p class="act"><b>${REP[S.rep][0]}</b><br>${REP[S.rep][4]}</p>`:'<p class="hint">اضغط على صف لترى الحل المقترح.</p>'}</div>`}
+function outliers(){const o=OUTL[S.out??0];const mx=Math.max(...o.s,o.exp[1])*1.1;const [ci,cj]=S.corr||[0,2];const pts=ci<cj?corrPts(ci,cj):corrPts(cj,ci).map(p=>({n:p.n,x:p.y,y:p.x}));const r=pearson(pts);
+const W=460,H=300,P=40;
+const svg=`<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="انتشار ${CM[ci]} مقابل ${CM[cj]} حسب المحافظة، r ${r.toFixed(2)}"><line x1="${P}" y1="${H-P}" x2="${W-10}" y2="${H-P}" stroke="currentColor" opacity=".4"/><line x1="${P}" y1="10" x2="${P}" y2="${H-P}" stroke="currentColor" opacity=".4"/>${pts.map(p=>{const x=P+p.x*(W-P-20),y=H-P-p.y*(H-P-20);return `<circle cx="${x}" cy="${y}" r="7" fill="#438FCE" stroke="#0A2F95"/><text x="${p.x>.7?x-10:x+10}" y="${y+4}" font-size="11" text-anchor="${p.x>.7?'end':'start'}" fill="currentColor">${p.n}</text>`}).join('')}<text x="${W/2}" y="${H-8}" font-size="12" text-anchor="middle" fill="currentColor">${CM[ci]} →</text><text x="12" y="${H/2}" font-size="12" text-anchor="middle" fill="currentColor" transform="rotate(-90 12 ${H/2})">${CM[cj]} →</text></svg>`;
+return guide('outliers')+finalBanner('outliers')+`<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>المُنبَّه عليه هذه الفترة</h2><div class="ocards">${OUTL.map((x,i)=>`<button type="button" class="ocard" data-out="${i}" aria-pressed="${i==(S.out??0)}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div><p class="hint">يُنبَّه عندما تخرج قيمة عن النطاق المتوقع من الأسابيع السبعة السابقة.</p></div>
+<div class="card"><h2>${o.n}</h2><div class="band"><div class="exp" style="bottom:${o.exp[0]/mx*100}%;height:${(o.exp[1]-o.exp[0])/mx*100}%"></div>${o.s.map((v,i)=>`<div class="b ${i==o.s.length-1||v>o.exp[1]?'hot':''}" style="height:${v/mx*100}%"><span>${v}</span></div>`).join('')}</div><div class="axis">${o.s.map((_,i)=>`<span>${i==o.s.length-1?'الآن':'أ-'+(o.s.length-1-i)}</span>`).join('')}</div>
+<p class="legend"><span><span class="sw" style="background:rgba(67,143,206,.25);border:1px dashed var(--portal)"></span>النطاق المتوقع</span><span><span class="sw" style="background:var(--amber)"></span>خارج النطاق</span></p>
+<p class="def"><b>لماذا نُبّه عليه:</b> ${o.why}</p><p class="act"><b>إجراء مقترح:</b> ${o.a}</p></div></div>
+<div class="grid g2b" style="margin-top:16px"><div class="card"><h2>كيف تتحرك المؤشرات معا، حسب المحافظة</h2>
+<div class="mx" style="grid-template-columns:150px repeat(5,minmax(0,1fr))"><span></span>${CM.map(m=>`<span style="justify-content:center;text-align:center">${m}</span>`).join('')}
+${CM.map((m,i)=>`<span>${m}</span>`+CM.map((_,j)=>i==j?`<span style="justify-content:center">—</span>`:`<button type="button" data-corr="${i}-${j}" aria-pressed="${ci==i&&cj==j}" style="background:${corrColor(CRv(i,j))};color:${Math.abs(CRv(i,j))>.45?'#fff':'inherit'}" aria-label="${m} و${CM[j]}: r ${CRv(i,j).toFixed(2)}">${CRv(i,j).toFixed(2)}</button>`).join('')).join('')}</div>
+<p class="legend"><span><span class="sw" style="background:rgba(31,95,168,.8)"></span>تتحرك معا</span><span><span class="sw" style="background:rgba(248,187,17,.8)"></span>تتحرك عكسيا</span></p></div>
+<div class="card"><h2>${CM[ci]} مقابل ${CM[cj]}</h2>${svg}<p class="def">r = ${r.toFixed(2)} عبر ${pts.length} محافظة. ${Math.abs(r)>.5?'علاقة قوية.':Math.abs(r)>.3?'علاقة متوسطة.':'علاقة ضعيفة.'} <b>الارتباط ليس سببية:</b> اختبر أي فكرة سياسات بتجربة قبل تطبيقها.</p></div></div>`}
+function segments(){const dim=S.dim||'industry',m=S.met||'elig';const rows=segRows(dim);const mm=MET.find(x=>x[0]==m);
+const sorted=[...rows].sort((a,b)=>S.sortSeg=='name'?a.n.localeCompare(b.n,'ar'):b[S.sortSeg||m]-a[S.sortSeg||m]);const mx=Math.max(...rows.map(r=>r[m]));const sel=rows.find(r=>r.n==S.seg)||sorted[0];
+const tops=[0,1,2,3,4,5,6].map(i=>({n:TOP[i].n,v:Math.round(5+rnd(sel.n.length+i,dim.length)*30)})).sort((a,b)=>b.v-a.v).slice(0,3);
+return guide('segments')+finalBanner('segments')+`<div class="filters" style="margin-top:16px"><div class="seg" role="group" aria-label="التقسيم حسب">${Object.keys(DIMS).map(d=>`<button type="button" data-dim="${d}" aria-pressed="${d==dim}">${DIMN[d]}</button>`).join('')}</div>
+<label class="f">المؤشر <select id="met">${MET.map(x=>`<option value="${x[0]}" ${x[0]==m?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h2>${mm[1]} · ${DIMN[dim]}</h2><div class="rows">${[...rows].sort((a,b)=>b[m]-a[m]).map(r=>`<button type="button" class="row" data-seg="${r.n}" aria-pressed="${r.n==sel.n}"><span class="n">${r.n}</span><span class="bar"><i style="width:${r[m]/mx*100}%"></i></span><span class="p">${r[m]}${mm[2]}</span></button>`).join('')}</div></div>
+<div class="card"><h2>${sel.n}</h2><div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${MET.map(x=>`<div class="tile" style="min-height:auto"><span class="v" style="font-size:24px">${sel[x[0]]}${x[2]}</span><span class="l">${x[1]}</span></div>`).join('')}</div>
+<b style="display:block;margin-top:10px;font-size:14px">أهم موضوعات هذه المجموعة</b><div class="rows">${tops.map(t=>`<div class="row" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 60px"><span class="n">${t.n}</span><span class="bar"><i style="width:${t.v/35*100}%"></i></span><span class="p">${t.v}%</span></div>`).join('')}</div>
+<p class="act"><b>إجراء مقترح:</b> ${SEGACT(sel)}</p></div></div>
+<div class="card" style="margin-top:16px"><h2>كل المؤشرات</h2><div class="scroll"><table><thead><tr><th><button type="button" data-sortseg="name">${dim=='gov'?'المحافظة':dim=='age'?'عمر المنشأة':'النشاط'}</button></th>${MET.map(x=>`<th><button type="button" data-sortseg="${x[0]}">${x[1]}${(S.sortSeg||m)==x[0]?' ▼':''}</button></th>`).join('')}</tr></thead><tbody>${sorted.map(r=>`<tr data-segrow="${r.n}" class="${r.n==sel.n?'sel':''}"><td><b>${r.n}</b></td>${MET.map(x=>`<td>${r[x[0]]}${x[2]}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">اضغط على عمود للترتيب، أو على صف لفتحه. المجموعات الأقل من 20 منشأة مخفية.</p></div>`}
+function tone(){const u=UPD[S.upd??0];const W=460,H=220,P=30;const y=v=>H/2-v/50*(H/2-P);const avg=Math.round(u.tone.reduce((a,b)=>a+b,0)/u.tone.length);
+const path=u.tone.map((v,i)=>`${i?'L':'M'}${P+i*(W-P-10)/13} ${y(v)}`).join(' ');
+return guide('tone')+finalBanner('tone')+`<div class="grid g2" style="margin-top:16px"><div class="card"><h2>التحديثات الأخيرة</h2><div class="ocards">${UPD.map((x,i)=>{const av=Math.round(x.tone.reduce((a,b)=>a+b,0)/14);return `<button type="button" class="ocard" data-upd="${i}" aria-pressed="${i==(S.upd??0)}" style="border-inline-start-color:${x.flag?'var(--bad)':'var(--good)'}"><b>${x.n} ${x.flag?'<span class="pill no">استُقبل بشكل سيئ</span>':'<span class="pill ok">جيد</span>'}</b><span>${x.d} · النبرة <span style="unicode-bidi:isolate;direction:ltr;display:inline-block">${av>0?'+':av<0?'−':''}${Math.abs(av)}</span> · الالتباس ${x.conf}%</span></button>`}).join('')}</div></div>
+<div class="card"><h2>${u.n}</h2><p style="margin:0;font-size:14px;color:var(--muted)">نبرة الأسئلة خلال 14 يوما بعد النشر (من −50 سلبي إلى +50 إيجابي)</p>
+<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="النبرة على مدى 14 يوما، المتوسط ${avg}"><rect x="${P}" y="${y(50)}" width="${W-P-10}" height="${y(0)-y(50)}" fill="#1F7A4D" opacity=".08"/><rect x="${P}" y="${y(0)}" width="${W-P-10}" height="${y(-50)-y(0)}" fill="#B3412F" opacity=".08"/><line x1="${P}" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".4"/><line x1="${P}" x2="${W-10}" y1="${y(-20)}" y2="${y(-20)}" stroke="#B3412F" stroke-dasharray="5 5"/><text x="${W-12}" y="${y(-20)-5}" font-size="11" text-anchor="end" fill="#B3412F">خط التنبيه</text><path d="${path}" fill="none" stroke="#0A2F95" stroke-width="3"/>${u.tone.map((v,i)=>`<circle cx="${P+i*(W-P-10)/13}" cy="${y(v)}" r="4" fill="${v<-20?'#F8BB11':'#438FCE'}"/>`).join('')}<text x="${P}" y="${H-6}" font-size="11" fill="currentColor">اليوم 1</text><text x="${W-10}" y="${H-6}" font-size="11" text-anchor="end" fill="currentColor">اليوم 14</text></svg>
+<b style="font-size:14px">مؤشر النبرة</b><div class="gauge" aria-label="متوسط النبرة ${avg}"><i style="left:${(avg+50)}%"></i></div><p class="legend" style="direction:ltr"><span>سلبي</span><span style="margin-inline-start:auto">إيجابي</span></p>
+<p class="def">الالتباس: <b>${u.conf}%</b> من الأسئلة تُظهر أن السائل لم يفهم التغيير.</p>
+<b style="font-size:14px">عبارات نموذجية بعد إخفاء البيانات</b>${u.ph.map(([a,e])=>`<div class="q"><span class="ar" lang="ar">${a}</span><span class="en">${e}</span></div>`).join('')}
+<p class="act"><b>ما يجب فعله:</b> ${u.a}</p></div></div>`}
+const VIEWS={overview,topics,quality,gaps,patterns,outliers,segments,tone};
+const POLICY=['patterns','outliers','segments','tone'];
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+function render(keepFocus){
+const a=document.activeElement?.id;const pos=a=='search'?a&&$('search').selectionStart:null;
+document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.p));
+$('channel').value=S.ch;$('lang').value=S.lg;
+document.querySelectorAll('nav a').forEach(x=>x.getAttribute('href')=='#'+S.tab?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+const pol=POLICY.includes(S.tab);document.querySelectorAll('.mvp').forEach(e=>e.hidden=pol);$('privacy').textContent=pol?'لوحات المرحلة النهائية: تحتاج ربطا بأنظمة مصلحة الضرائب مع الموافقة والحوكمة. بيانات توضيحية.':'مبنية فقط على ما تحتفظ به النسخة الأولى: نص السؤال بعد إخفاء البيانات، والموضوع، والقناة، والوقت، وكيف انتهت الإجابة. لا أسماء ولا هواتف ولا أرقام قومية أو ضريبية، ولا منطقة ولا نشاط.';
+$('view').innerHTML=VIEWS[S.tab]();
+const se=$('search');if(a=='search'&&se){se.focus();se.setSelectionRange(pos,pos)}
+try{localStorage.setItem('hapi-dash-ar',JSON.stringify({p:S.p,ch:S.ch,lg:S.lg}))}catch(e){}
+}
+function route(){const h=location.hash.slice(1);S.tab=VIEWS[h]?h:'overview';render()}
+try{const v=JSON.parse(localStorage.getItem('hapi-dash-ar')||'{}');if(PF[v.p])S.p=v.p;if(CH[v.ch])S.ch=v.ch;if(LG[v.lg])S.lg=v.lg}catch(e){}
+$('period').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.p=+b.dataset.p;render()}});
+$('channel').addEventListener('change',e=>{S.ch=e.target.value;render()});
+$('lang').addEventListener('change',e=>{S.lg=e.target.value;render()});
+$('view').addEventListener('input',e=>{if(e.target.id=='search')render()});
+$('view').addEventListener('change',e=>{if(e.target.id=='met'){S.met=e.target.value;S.sortSeg=null;render()}});
+$('view').addEventListener('click',e=>{const tr=e.target.closest('tr[data-rep],tr[data-segrow]');if(tr&&!e.target.closest('button')){if(tr.dataset.rep!=null)S.rep=+tr.dataset.rep;else S.seg=tr.dataset.segrow;render();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.kpi){S.kpi=d.kpi}else if(d.cell){S.cell=d.cell}else if(d.ch){S.ch=S.ch==d.ch?'all':d.ch;toast(S.ch=='all'?'عرض كل القنوات':'تمت التصفية على '+b.querySelector('.n').textContent)}
+else if(d.topic){S.topic=+d.topic}else if(d.sort){S.sort=d.sort}else if('reason' in d){S.reason=d.reason&&S.reason!=d.reason?d.reason:null}
+else if(d.take){S.tickets.find(x=>x.id==d.take).st='قيد المعالجة';toast('استُلمت '+d.take)}else if(d.done){S.tickets.find(x=>x.id==d.done).st='محلولة';toast('حُلّت '+d.done)}
+else if(d.gap){const g=GAPS.find(x=>x[0]==d.gap);S.tasks.push({n:g[0],c:g[1],st:'للصياغة'});toast('أُنشئت مهمة المحتوى')}
+else if(d.move){const t=S.tasks.find(x=>x.n==d.move);t.st=t.st=='للصياغة'?'في المراجعة القانونية':'منشورة';toast(t.st=='منشورة'?'نُشر: حابي يستطيع الإجابة الآن':'أُرسل للمراجعة القانونية')}
+else if(d.week){S.week=+d.week}else if(d.out){S.out=+d.out}else if(d.corr){S.corr=d.corr.split('-').map(Number)}else if(d.dim){S.dim=d.dim;S.seg=null}else if(d.seg){S.seg=d.seg}else if(d.sortseg){S.sortSeg=d.sortseg}else if(d.upd){S.upd=+d.upd}
+else if(d.decree){S.decree=d.decree;toast(d.decree=='ok'?'اعتُمد وفُهرس':'عُلّم غير ذي صلة')}else return;
+render()});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows?.('#view',TOP.map(t=>({'الموضوع':t.n,'النصيب %':t.s,'التغير %':t.c,'المستشهد به':t.law.join('؛ ')}))));
+route();
+}
+</script>
+</body>
+</html>
