@@ -18,7 +18,7 @@ Track TAX-02: AI assistant for tax facilitations<br>
 
 | If you have… | Open |
 |---|---|
-| 4 minutes | [Demo video, English](Videos/Demo%20Video%20-%20English.mp4) · [عربي](Videos/Demo%20Video%20-%20Arabic.mp4) |
+| 3½ minutes | [Demo video, English](Videos/Demo%20Video%20-%20English.mp4) · [عربي](Videos/Demo%20Video%20-%20Arabic.mp4) |
 | 10 minutes | [Proposed solution deck, PDF](Decks/Proposed%20Solution%20-%20EN.pdf) · [عربي](Decks/Proposed%20Solution%20-%20AR.pdf) |
 | The full detail | [Proposal, PDF](Proposal/Proposal%20-%20English.pdf) · [عربي](Proposal/Proposal%20-%20Arabic.pdf) |
 
@@ -135,7 +135,7 @@ Base case: about **EGP 1.3M saved a year**, payback in about 19 months, and **EG
 
 | Folder | File | What it is |
 |---|---|---|
-| `Videos/` | `Demo Video - English.mp4` · `Demo Video - Arabic.mp4` | Demo videos, about 4 minutes, no sound |
+| `Videos/` | `Demo Video - English.mp4` · `Demo Video - Arabic.mp4` | Demo videos, 3 min 31 s, no sound |
 | `Decks/` | `Proposed Solution - EN` · `Proposed Solution - AR` (`.pptx` and `.pdf`) | Proposed solution deck (animated PowerPoint and PDF) |
 | `Decks/` | `Story Deck - English` · `Story Deck - Arabic` (`.pptx` and `.pdf`) | Illustrated story deck (animated PowerPoint and PDF) |
 | `Proposal/` | `Proposal - English.pdf` · `Proposal - Arabic.pdf` | Full written proposal |
@@ -168,7 +168,7 @@ Base case: about **EGP 1.3M saved a year**, payback in about 19 months, and **EG
 
 ### ابدأ من هنا
 
-- 4 دقائق: [فيديو العرض بالعربية](Videos/Demo%20Video%20-%20Arabic.mp4)
+- 3 دقائق ونصف: [فيديو العرض بالعربية](Videos/Demo%20Video%20-%20Arabic.mp4)
 - 10 دقائق: [عرض الحل المقترح PDF](Decks/Proposed%20Solution%20-%20AR.pdf)
 - التفاصيل كاملة: [المقترح المكتوب PDF](Proposal/Proposal%20-%20Arabic.pdf)
 
@@ -195,7 +195,7 @@ Base case: about **EGP 1.3M saved a year**, payback in about 19 months, and **EG
 
 | المجلد | الملف | المحتوى |
 |---|---|---|
-| `Videos/` | `Demo Video - Arabic.mp4` · `Demo Video - English.mp4` | فيديو العرض (نحو 4 دقائق، بدون صوت) |
+| `Videos/` | `Demo Video - Arabic.mp4` · `Demo Video - English.mp4` | فيديو العرض (3 دقائق و31 ثانية، بدون صوت) |
 | `Decks/` | `Proposed Solution - AR` · `Proposed Solution - EN` | عرض الحل المقترح (PowerPoint متحرك وPDF) |
 | `Decks/` | `Story Deck - Arabic` · `Story Deck - English` | العرض القصصي المصور (PowerPoint متحرك وPDF) |
 | `Proposal/` | `Proposal - Arabic.pdf` · `Proposal - English.pdf` | المقترح المكتوب كاملا |
