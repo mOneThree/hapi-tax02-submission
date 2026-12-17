@@ -103,7 +103,9 @@ flowchart LR
 |---|---|---|
 | Team lead, AI/ML lead | Marwa ElMasry | Retrieval, open models, accuracy evaluation. BSc Computer Science, Executive MBA, AI and ML diploma; 16 years of experience in data centres, data centre management and multi-cloud, with certifications; runs a WhatsApp Cloud API integration in production |
 | Backend, integration and front-end | Ahmed Mohamed Fahmy Ahmed | APIs, integration, chat UI, staff console, dashboard |
-| Tax specialist | [Name] | Sources, test questions, answer review |
+| AI and ML junior developer | Nadeen | Data preparation, test question set, evaluation runs and model comparison. BSc Computer Science |
+
+Answers are checked against the official law texts by the team, and an external tax reviewer is planned for Stage 2.
 
 All members are Egyptian graduates, and nobody is employed by the Ministry of Finance, the Tax Authority, the Ministry of Communications or their affiliates.
 
